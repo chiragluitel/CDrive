@@ -9,6 +9,9 @@ backend/.env
 backend/.env.local
 backend/.env.*.local
 
+# Server-specific compose overrides (e.g. joining a shared reverse-proxy network)
+docker-compose.override.yml
+
 # Databases
 *.db
 *.db-journal
