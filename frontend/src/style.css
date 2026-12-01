@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─────────────────────────────────────────────────────────────
+   Design tokens. Semantic, Apple-style system colours.
+   Every component reads these through the Tailwind theme below
+   (bg-surface, text-label-2, border-separator, …) so light/dark
+   is handled in one place.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #fafafc;
+  --elevated: #ffffff;
+
+  --fill: rgba(120, 120, 128, 0.12);
+  --fill-2: rgba(120, 120, 128, 0.07);
+  --fill-strong: rgba(120, 120, 128, 0.2);
+
+  --separator: rgba(60, 60, 67, 0.12);
+  --separator-strong: rgba(60, 60, 67, 0.22);
+
+  --label: #1d1d1f;
+  --label-2: #6e6e73;
+  --label-3: #8e8e93;
+
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-pressed: #006edb;
+  --accent-tint: rgba(0, 113, 227, 0.1);
+  --on-accent: #ffffff;
+
+  --danger: #d70015;
+  --danger-tint: rgba(215, 0, 21, 0.08);
+  --success: #248a3d;
+  --success-tint: rgba(36, 138, 61, 0.1);
+  --warning: #b25000;
+  --warning-tint: rgba(255, 149, 0, 0.12);
+
+  /* Translucent materials */
+  --material: rgba(255, 255, 255, 0.72);
+  --material-thick: rgba(255, 255, 255, 0.86);
+  --sidebar: rgba(242, 242, 245, 0.78);
+  --scrim: rgba(0, 0, 0, 0.28);
+
+  /* Storage category colours (match Apple's storage bar) */
+  --cat-photo: #ff9f0a;
+  --cat-video: #bf5af2;
+  --cat-doc: #0a84ff;
+  --cat-free: rgba(120, 120, 128, 0.2);
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --surface-2: #161618;
+  --elevated: #2c2c2e;
+
+  --fill: rgba(118, 118, 128, 0.24);
+  --fill-2: rgba(118, 118, 128, 0.14);
+  --fill-strong: rgba(118, 118, 128, 0.34);
+
+  --separator: rgba(255, 255, 255, 0.1);
+  --separator-strong: rgba(255, 255, 255, 0.18);
+
+  --label: #f5f5f7;
+  --label-2: #a1a1a6;
+  --label-3: #7c7c80;
+
+  --accent: #0a84ff;
+  --accent-hover: #409cff;
+  --accent-pressed: #0077ed;
+  --accent-tint: rgba(10, 132, 255, 0.18);
+  --on-accent: #ffffff;
+
+  --danger: #ff453a;
+  --danger-tint: rgba(255, 69, 58, 0.16);
+  --success: #30d158;
+  --success-tint: rgba(48, 209, 88, 0.16);
+  --warning: #ff9f0a;
+  --warning-tint: rgba(255, 159, 10, 0.16);
+
+  --material: rgba(30, 30, 32, 0.72);
+  --material-thick: rgba(36, 36, 38, 0.88);
+  --sidebar: rgba(22, 22, 24, 0.82);
+  --scrim: rgba(0, 0, 0, 0.5);
+
+  --cat-free: rgba(118, 118, 128, 0.32);
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-elevated: var(--elevated);
+  --color-fill: var(--fill);
+  --color-fill-2: var(--fill-2);
+  --color-fill-strong: var(--fill-strong);
+  --color-separator: var(--separator);
+  --color-separator-strong: var(--separator-strong);
+  --color-label: var(--label);
+  --color-label-2: var(--label-2);
+  --color-label-3: var(--label-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-pressed: var(--accent-pressed);
+  --color-accent-tint: var(--accent-tint);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-warning: var(--warning);
+  --color-warning-tint: var(--warning-tint);
+  --color-material: var(--material);
+  --color-material-thick: var(--material-thick);
+  --color-sidebar: var(--sidebar);
+  --color-scrim: var(--scrim);
+  --color-cat-photo: var(--cat-photo);
+  --color-cat-video: var(--cat-video);
+  --color-cat-doc: var(--cat-doc);
+  --color-cat-free: var(--cat-free);
+
+  --shadow-hairline: 0 0 0 0.5px var(--separator);
+  --shadow-card: 0 0 0 0.5px var(--separator), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-raised: 0 0 0 0.5px var(--separator), 0 2px 8px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 0 0 0.5px var(--separator-strong), 0 8px 24px rgba(0, 0, 0, 0.1), 0 24px 64px rgba(0, 0, 0, 0.12);
+
+  /* Critically damped "Apple" curve (≈ spring damping 1.0, response 0.35) */
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Light overshoot for momentum-driven moments only (≈ damping 0.8) */
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.103, 1.085 30.9%, 1.002 41.4%, 0.985 45.7%, 0.98 50.5%, 0.997 66.6%, 1);
+
+  --animate-materialize: materialize 320ms var(--ease-apple) both;
+  --animate-popover: popover 220ms var(--ease-apple) both;
+  --animate-fade: fade 200ms ease-out both;
+  --animate-sheet: sheet 380ms var(--ease-apple) both;
+  --animate-rise: rise 420ms var(--ease-apple) both;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes materialize {
+  from { opacity: 0; transform: scale(0.96); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes popover {
+  from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sheet {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Type scale. Size, weight, leading and tracking move together:
+   large text tightens, small text opens up slightly.
+   (Prefixed type-* so tailwind-merge never confuses them with
+   text colours.)
+   ───────────────────────────────────────────────────────────── */
+@utility type-large-title { font-size: 2rem; line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; }
+@utility type-title-1 { font-size: 1.625rem; line-height: 1.15; letter-spacing: -0.022em; font-weight: 700; }
+@utility type-title-2 { font-size: 1.3125rem; line-height: 1.2; letter-spacing: -0.018em; font-weight: 600; }
+@utility type-title-3 { font-size: 1.125rem; line-height: 1.25; letter-spacing: -0.012em; font-weight: 600; }
+@utility type-headline { font-size: 0.9375rem; line-height: 1.35; letter-spacing: -0.006em; font-weight: 600; }
+@utility type-body { font-size: 0.9375rem; line-height: 1.47; letter-spacing: -0.004em; }
+@utility type-callout { font-size: 0.875rem; line-height: 1.43; letter-spacing: -0.002em; }
+@utility type-subhead { font-size: 0.8125rem; line-height: 1.38; letter-spacing: 0; }
+@utility type-footnote { font-size: 0.75rem; line-height: 1.33; letter-spacing: 0.002em; }
+@utility type-caption { font-size: 0.6875rem; line-height: 1.27; letter-spacing: 0.01em; }
+@utility type-eyebrow { font-size: 0.6875rem; line-height: 1.27; letter-spacing: 0.06em; font-weight: 600; text-transform: uppercase; }
+
+/* Translucent material surfaces */
+@utility material {
+  background-color: var(--material);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+@utility material-thick {
+  background-color: var(--material-thick);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  backdrop-filter: blur(32px) saturate(180%);
+}
+@utility material-sidebar {
+  background-color: var(--sidebar);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
+}
+
+/* Instant press feedback: lives on pointer-down */
+@utility pressable {
+  transition: transform 120ms var(--ease-apple), background-color 150ms ease, color 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+  &:active:not(:disabled) { transform: scale(0.97); transition-duration: 60ms; }
+}
+
+/* Native form controls styled as Apple "filled" fields */
+@utility field {
+  width: 100%;
+  min-height: 2.5rem;
+  border-radius: 0.625rem;
+  background-color: var(--fill-2);
+  color: var(--label);
+  border: 0.5px solid var(--separator);
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: background-color 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+  &::placeholder { color: var(--label-3); }
+  &:hover:not(:disabled):not(:focus) { background-color: var(--fill); }
+  &:focus { background-color: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 3.5px var(--accent-tint); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+@utility scroll-fade-top {
+  mask-image: linear-gradient(to bottom, transparent, #000 12px);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--label);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    font-optical-sizing: auto;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--bg);
+    color: var(--label);
+    font-size: 0.9375rem;
+    line-height: 1.47;
+  }
+
+  /* Ease dark/light changes instead of a hard brightness jump */
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: background-color 280ms ease, border-color 280ms ease, color 280ms ease, fill 280ms ease !important;
+  }
+
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: default; }
+  a, button:not(:disabled), [role="button"], summary, label[for], select { cursor: pointer; }
+
+  ::selection { background: var(--accent-tint); }
+
+  :focus-visible {
+    outline: 2.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+
+  code, kbd, pre { font-family: var(--font-mono); }
+
+  /* Quiet scrollbars */
+  * { scrollbar-width: thin; scrollbar-color: var(--fill-strong) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--fill-strong); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Video preview shells (Plyr)
+   ───────────────────────────────────────────────────────────── */
+.shared-video-shell,
+.drive-preview-video-shell {
+  align-items: center;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.shared-video-shell { height: 100%; }
+.drive-preview-video-shell { height: 70vh; }
+
+.shared-video-shell .plyr,
+.shared-video-shell .plyr__video-wrapper,
+.shared-video-shell video,
+.drive-preview-video-shell .plyr,
+.drive-preview-video-shell .plyr__video-wrapper,
+.drive-preview-video-shell video {
+  height: 100%;
+  width: 100%;
+}
+.shared-video-shell video,
+.drive-preview-video-shell video { object-fit: contain; }
+
+:root { --plyr-color-main: var(--accent); }
+
+/* ─────────────────────────────────────────────────────────────
+   Accessibility preferences
+   ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-name: fade !important;
+    animation-duration: 160ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-shimmer { animation: none !important; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .material, .material-thick { background-color: var(--elevated) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .material-sidebar { background-color: var(--surface-2) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
+
+@media (prefers-contrast: more) {
+  :root { --separator: rgba(0, 0, 0, 0.4); --label-2: #3a3a3c; --label-3: #48484a; --material: #ffffff; --sidebar: #f2f2f5; }
+  :root.dark { --separator: rgba(255, 255, 255, 0.45); --label-2: #d1d1d6; --label-3: #aeaeb2; --material: #1c1c1e; --sidebar: #161618; }
+}
