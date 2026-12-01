@@ -1,10 +1,12 @@
 import { clearAuthSession, getAccessToken, getRefreshToken, setAccessToken } from '@/lib/auth'
 
 const isProd = import.meta.env.PROD
+// Path prefix the app is served under ('' at the root, e.g. '/cdrive' when VITE_BASE_PATH=/cdrive/).
+export const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '')
 const rawApiUrl = import.meta.env.VITE_API_URL
 export const API_URL = (rawApiUrl && rawApiUrl !== 'http://localhost:4000')
   ? rawApiUrl
-  : (isProd ? '/api' : 'http://localhost:4000')
+  : (isProd ? `${BASE_PATH}/api` : 'http://localhost:4000')
 
 
 type ApiOptions = RequestInit & { skipAuth?: boolean; retry?: boolean }

@@ -6,7 +6,7 @@ import { Badge, Banner, EmptyState, ProgressBar, Skeleton } from '@/components/u
 import { Field, Input } from '@/components/ui/input'
 import { DummyModal } from '@/components/drive/DummyModal'
 import { PageHeader } from '@/components/drive/PageHeader'
-import { apiFetch, formatBytes, API_URL } from '@/lib/api'
+import { apiFetch, formatBytes, API_URL, BASE_PATH } from '@/lib/api'
 import { getGravatarUrl } from '@/lib/gravatar'
 import { getStoredUser, getAccessToken, clearAuthSession, updateStoredUser, type AuthUser } from '@/lib/auth'
 import { toast } from '@/lib/toast'
@@ -193,7 +193,7 @@ export function SettingsPage() {
 
       setTimeout(() => {
         clearAuthSession()
-        window.location.href = '/login'
+        window.location.href = `${BASE_PATH}/login`
       }, 4000)
 
     } catch (err: any) {

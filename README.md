@@ -271,6 +271,7 @@ Captcha only turns on when **both** `VITE_RECAPTCHA_SITE_KEY` and `RECAPTCHA_SEC
 
 Production tips:
 - Put the frontend and backend behind an HTTPS reverse proxy running on the host. Ports `4000` and `5173` listen on `127.0.0.1` only by default, so point the proxy at `http://127.0.0.1:5173` and `http://127.0.0.1:4000`. If you can't run a proxy on the host, set `BIND_ADDRESS=0.0.0.0` in `.env`.
+- To serve under a sub-path (e.g. `https://example.com/cdrive`), set `VITE_BASE_PATH=/cdrive/`, `FRONTEND_URL=https://example.com/cdrive`, leave `VITE_API_URL` at its default, and set `GOOGLE_REDIRECT_URI=https://example.com/cdrive/api/connected-accounts/google/callback`. The host proxy must strip the prefix: nginx `location /cdrive/ { proxy_pass http://127.0.0.1:5173/; }` (trailing slash matters), or Caddy `handle_path /cdrive/* { reverse_proxy 127.0.0.1:5173 }`. Only the frontend port needs proxying; it forwards `/api` to the backend.
 - Don't expose the MySQL port to the internet.
 - Rebuild the frontend whenever `VITE_API_URL` or `VITE_RECAPTCHA_SITE_KEY` changes.
 - Publish the OAuth consent screen when you're ready. Google may ask to verify public apps.

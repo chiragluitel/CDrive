@@ -19,7 +19,8 @@ import { systemRouter } from './modules/system/system.routes.js'
 export const app = express()
 app.set('trust proxy', true)
 
-app.use(cors({ origin: env.FRONTEND_URL }))
+// FRONTEND_URL may include a path (e.g. https://host/cdrive); browsers send only the origin.
+app.use(cors({ origin: new URL(env.FRONTEND_URL).origin }))
 app.use(express.json({ limit: '1mb' }))
 
 app.get('/health', (_req, res) => res.json({ status: 'ok' }))

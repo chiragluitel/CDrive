@@ -4,7 +4,7 @@ import { Download, ExternalLink, FileArchive, FileText, ImageIcon, LinkIcon, Pla
 import { buttonVariants } from '@/components/ui/button'
 import { BrandLogo } from '@/components/drive/BrandLogo'
 import { Skeleton } from '@/components/ui/feedback'
-import { API_URL, apiFetch, formatBytes, formatDate } from '@/lib/api'
+import { API_URL, BASE_PATH, apiFetch, formatBytes, formatDate } from '@/lib/api'
 import { createPlyr, ensurePlyr } from '@/lib/plyr'
 import { getPreviewKind, isSpreadsheetMimeType, officeViewerUrl } from '@/lib/preview'
 import { cn } from '@/lib/utils'
@@ -158,7 +158,7 @@ export function PublicFilePage({ embed = false }: { embed?: boolean }) {
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
-          <a href={`/public/files/${token}/embed`} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: 'ghost' }), 'hidden sm:inline-flex')} title="Open embeddable view">
+          <a href={`${BASE_PATH}/public/files/${token}/embed`} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: 'ghost' }), 'hidden sm:inline-flex')} title="Open embeddable view">
             <ExternalLink className="h-4 w-4" />Embed
           </a>
           <a href={downloadUrl} download className={buttonVariants()}>

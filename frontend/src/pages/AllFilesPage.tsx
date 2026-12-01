@@ -16,7 +16,7 @@ import { FolderContextMenu } from '@/components/drive/FolderContextMenu'
 import { FolderGrid, type FolderSizeScale } from '@/components/drive/FolderGrid'
 import { defaultFolderColor, defaultFolderIconUrl, FolderIconGlyph, FolderVisual, folderColorOptions, folderIconOptions, normalizeFolderColor } from '@/components/drive/FolderVisual'
 import { PageHeader } from '@/components/drive/PageHeader'
-import { API_URL, apiFetch, formatBytes, formatDate } from '@/lib/api'
+import { API_URL, BASE_PATH, apiFetch, formatBytes, formatDate } from '@/lib/api'
 import { getAccessToken } from '@/lib/auth'
 import { createPlyr, ensurePlyr } from '@/lib/plyr'
 import { type BackendFile, mapFile, mimeToKind, updateFileFlags } from '@/lib/files'
@@ -642,7 +642,7 @@ export function AllFilesPage() {
 
   async function copyFolderLink() {
     if (!activeFolderForMenu?.id) return
-    let url = `${window.location.origin}/all-files?folderId=${activeFolderForMenu.id}`
+    let url = `${window.location.origin}${BASE_PATH}/all-files?folderId=${activeFolderForMenu.id}`
     if (activeFolderForMenu.providerFolderId) {
       url = `https://drive.google.com/open?id=${activeFolderForMenu.providerFolderId}`
     }
